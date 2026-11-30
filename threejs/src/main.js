@@ -1,9 +1,10 @@
-import * as THREE from "three";
+import { addSun } from "./objects/sun";
+import Three from "./three";
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color("#a3a3a3");
+const scene = new Three.Scene();
+scene.background = new Three.Color("#a3a3a3");
 
-const camera = new THREE.OrthographicCamera(
+const camera = new Three.OrthographicCamera(
   -6, // left
   6, // right
   9, // top
@@ -15,7 +16,7 @@ const camera = new THREE.OrthographicCamera(
 camera.position.set(0, 0, 10);
 camera.lookAt(0, 0, 0);
 
-const renderer = new THREE.WebGLRenderer({
+const renderer = new Three.WebGLRenderer({
   antialias: true,
 });
 
@@ -23,16 +24,6 @@ renderer.setSize(360, 540);
 
 document.querySelector("#game-container").replaceChildren(renderer.domElement);
 
-const sunGeometry = new THREE.CircleGeometry(0.6, 48);
-
-const sunMaterial = new THREE.MeshBasicMaterial({
-  color: "#ffcc55",
-});
-
-const sun = new THREE.Mesh(sunGeometry, sunMaterial);
-
-sun.position.set(0, 2, 0);
-
-scene.add(sun);
+addSun();
 
 renderer.render(scene, camera);
