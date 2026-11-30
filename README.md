@@ -1,2 +1,3 @@
-# learning-game-dev-basic
-learning game dev by building three.js, godot and unreal engine versions of the same small demo
+# Learning Game Dev Basics
+
+learning game development basic principles by implementing the same demo on three.js, Godot and Unreal Engine.
