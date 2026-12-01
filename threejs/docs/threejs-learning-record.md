@@ -153,7 +153,14 @@ This keeps visual construction separate from the current layout. Further modules
 
 ## Build status
 
-- Vite and Three.js setup was confirmed working.
-- Scene, camera, renderer, and Sun construction were introduced.
-- Adding Pluto and Charon was assigned; completion has not yet been confirmed.
-- Animation, input, gravity, collisions, and scoring are not implemented yet.
+- Vite and Three.js setup confirmed working.
+- Implementation uses TypeScript.
+- Source assembles the Sun, Pluto, and Charon.
+- Mesh construction is separated from scene assembly.
+- Rendering currently occurs once; there is no animation loop yet.
+
+## Previewed—not yet practised
+
+- Updating motion using elapsed time.
+- Calculating displacement vectors by subtracting positions.
+- Fixed-step simulation.
