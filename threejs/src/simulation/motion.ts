@@ -1,12 +1,15 @@
-import { Object3D } from "three";
+import { Object3D, Vector2Like } from "three";
+
+type Velocity2D = Vector2Like;
 
 type AdvancePositionArgs = {
-  speed: number;
+  velocity: Velocity2D;
   duration: number;
 };
-export function advanceVerticalPosition(
+export function advanceObjectPosition(
   obj: Object3D,
-  { speed, duration }: AdvancePositionArgs,
+  { velocity, duration }: AdvancePositionArgs,
 ) {
-  obj.position.y += speed * duration;
+  obj.position.x = obj.position.x += velocity.x * duration;
+  obj.position.y = obj.position.y += velocity.y * duration;
 }
