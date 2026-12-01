@@ -157,10 +157,40 @@ This keeps visual construction separate from the current layout. Further modules
 - Implementation uses TypeScript.
 - Source assembles the Sun, Pluto, and Charon.
 - Mesh construction is separated from scene assembly.
-- Rendering currently occurs once; there is no animation loop yet.
+- The game loop updates positions and renders on each animation frame.
 
-## Previewed—not yet practised
+## Covered and practised
 
-- Updating motion using elapsed time.
-- Calculating displacement vectors by subtracting positions.
-- Fixed-step simulation.
+- **Frame-rate-independent motion.** Specify velocity in world units per second and multiply by elapsed seconds.
+
+  $$
+  \Delta x = v_x \Delta t,\qquad \Delta y = v_y \Delta t
+  $$
+
+- **Animation timing.** Subtract consecutive `requestAnimationFrame()` timestamps and divide by `1000` to convert milliseconds to seconds. The first callback uses $\Delta t = 0$.
+- **Game loop.** Measure elapsed time → update positions → render → request the next callback.
+- **Position and displacement.** Position describes where an object is. Displacement describes a change and equals `destination − start`.
+- **Velocity.** Displacement per second, with separate horizontal and vertical components.
+- **Coordinate signs.** Positive vertical velocity moves upward, including when the starting vertical coordinate is negative.
+- **Orbital placement at cardinal angles.** Calculate an offset from the Sun, then add the Sun’s world position.
+
+## Architecture decisions
+
+- Keep the existing construction, scene assembly, motion, rendering, and loop modules.
+- Store positions directly on the Three.js meshes for now. This keeps simulation positions and rendered positions in the same place.
+- Mutation is acceptable when ownership is explicit.
+- Reimplement each engine version independently. Compare gameplay rules and responsibilities across engines.
+
+## Introduced, awaiting verification
+
+Sine and cosine provide the horizontal and vertical offsets on a unit circle. Multiply those offsets by the radius and add the orbit centre.
+
+$$
+x = c_x + r\cos(\theta),\qquad y = c_y + r\sin(\theta)
+$$
+
+## Still pending
+
+- Practise sine-and-cosine orbital placement.
+- Make the orbital angle change over time.
+- Implement and practise fixed-step simulation, which has only been mentioned so far.
